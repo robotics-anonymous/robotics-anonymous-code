@@ -1,0 +1,49 @@
+# PINO Model Configuration
+
+experiment_name: "pino_robotics_v1"
+seed: 42
+
+model:
+  hidden_size: 64
+  num_layers: 4
+  num_modes: 16
+  state_dim: 13  # pos(3) + vel(3) + quat(4) + ang_vel(3)
+  action_dim: 6  # forces(3) + torques(3)
+
+training:
+  num_epochs: 100
+  batch_size: 32
+  learning_rate: 1e-3
+  dt: 0.001
+  save_every: 10
+  checkpoint_dir: "./checkpoints"
+
+data:
+  num_trajectories: 1000
+  trajectory_length: 100
+  task_type: "peg_in_slot"
+
+controller:
+  horizon: 10
+  dt: 0.001
+  action_bounds: [-10.0, 10.0]
+
+simulation:
+  use_brax: true
+  contact_solver: "position"
+  integrator: "euler"
+
+logging:
+  use_wandb: true
+  log_every: 10
+
+safety:
+  collision_margin: 0.2
+  workspace_bounds: [[-2.0, 2.0], [-2.0, 2.0], [0.0, 2.0]]
+  max_velocity: 5.0
+  max_acceleration: 20.0
+
+gemini:
+  model_name: "gemini-2.0-flash"
+  cache_responses: true
+  cache_file: "./data/gemini_cache.json"
